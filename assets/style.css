@@ -1,0 +1,59 @@
+/*=============================================
+Estilos propios del sistema de facturación
+=============================================*/
+
+body{
+	background:#f4f6f9;
+}
+
+.navbar-inverse{
+	border-radius:0;
+}
+
+.content{
+	padding:20px 0 40px;
+}
+
+.panel-heading{
+	font-weight:bold;
+}
+
+.panel .big-number{
+	font-size:28px;
+	font-weight:bold;
+	margin:0;
+}
+
+.table > tbody > tr > td{
+	vertical-align:middle;
+}
+
+.login-box{
+	max-width:380px;
+	margin:80px auto;
+}
+
+.invoice-sheet{
+	background:#fff;
+	padding:30px;
+	border:1px solid #ddd;
+}
+
+.invoice-sheet h2{
+	margin-top:0;
+}
+
+@media print{
+
+	.navbar,
+	.btn,
+	.no-print{
+		display:none !important;
+	}
+
+	.invoice-sheet{
+		border:none;
+		padding:0;
+	}
+
+}
