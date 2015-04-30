@@ -1,5 +1,6 @@
 <?php
-$clients = Client::all();
+$search = isset($_GET['q']) ? trim($_GET['q']) : '';
+$clients = $search !== '' ? Client::search($search) : Client::all();
 $editClient = isset($_GET['edit']) ? Client::find($_GET['edit']) : null;
 ?>
 
@@ -47,6 +48,19 @@ $editClient = isset($_GET['edit']) ? Client::find($_GET['edit']) : null;
 		</div>
 	</div>
 	<div class="col-md-8">
+		<form method="GET" action="index.php" class="form-inline" style="margin-bottom: 15px">
+			<input type="hidden" name="page" value="clients">
+			<div class="input-group">
+				<input type="text" class="form-control" name="q" placeholder="Buscar por nombre"
+					   value="<?php echo e($search) ?>">
+				<span class="input-group-btn">
+					<button type="submit" class="btn btn-default"><i class="fa fa-search"></i></button>
+				</span>
+			</div>
+			<?php if($search !== ''): ?>
+				<a href="index.php?page=clients" class="btn btn-link">Quitar filtro</a>
+			<?php endif ?>
+		</form>
 		<table class="table table-striped table-hover">
 			<thead>
 				<tr>

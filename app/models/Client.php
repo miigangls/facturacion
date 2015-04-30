@@ -14,6 +14,23 @@ class Client{
 
 	}
 
+	public static function search($q){
+
+		$stmt = DB::pdo()->prepare(
+			"SELECT * FROM clients WHERE name LIKE :q ORDER BY name ASC"
+		);
+		$stmt->execute(array('q' => '%'.$q.'%'));
+
+		return $stmt->fetchAll();
+
+	}
+
+	public static function count(){
+
+		return (int) DB::pdo()->query("SELECT COUNT(*) FROM clients")->fetchColumn();
+
+	}
+
 	public static function find($id){
 
 		$stmt = DB::pdo()->prepare("SELECT * FROM clients WHERE id = :id");
