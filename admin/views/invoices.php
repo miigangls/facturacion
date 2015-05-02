@@ -22,7 +22,7 @@
 			<tr>
 				<td><strong><?php echo e($invoice['number']) ?></strong></td>
 				<td><?php echo e($invoice['client_name']) ?></td>
-				<td><?php echo $invoice['date'] ?></td>
+				<td><?php echo date('d/m/Y', strtotime($invoice['date'])) ?></td>
 				<td><?php echo money($invoice['total']) ?></td>
 				<td class="text-right">
 					<a href="index.php?page=view_invoice&id=<?php echo $invoice['id'] ?>" class="btn btn-info btn-xs">
