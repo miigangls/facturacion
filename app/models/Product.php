@@ -14,6 +14,12 @@ class Product{
 
 	}
 
+	public static function count(){
+
+		return (int) DB::pdo()->query("SELECT COUNT(*) FROM products")->fetchColumn();
+
+	}
+
 	public static function find($id){
 
 		$stmt = DB::pdo()->prepare("SELECT * FROM products WHERE id = :id");

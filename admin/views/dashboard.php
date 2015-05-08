@@ -38,6 +38,25 @@
 	</div>
 </div>
 
+<div class="row">
+	<div class="col-sm-6">
+		<div class="panel panel-info">
+			<div class="panel-heading"><i class="fa fa-users"></i> Clientes registrados</div>
+			<div class="panel-body text-center">
+				<h2><?php echo Client::count() ?></h2>
+			</div>
+		</div>
+	</div>
+	<div class="col-sm-6">
+		<div class="panel panel-info">
+			<div class="panel-heading"><i class="fa fa-cubes"></i> Productos en inventario</div>
+			<div class="panel-body text-center">
+				<h2><?php echo Product::count() ?></h2>
+			</div>
+		</div>
+	</div>
+</div>
+
 <a href="index.php?page=new_invoice" class="btn btn-success btn-lg">
 	<i class="fa fa-plus"></i> Nueva factura
 </a>
